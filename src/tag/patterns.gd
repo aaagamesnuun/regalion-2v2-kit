@@ -46,7 +46,6 @@ const LIST := [
 	{"id": "night_m", "name": "看取られた太陽", "pool": "night_m", "rules": {}, "by": "Opus 5.6＋6.3 astra", "kws": ["目配せ", "数え3", "石にする"], "note": "お天道様は、もう見ていない。だから、ふたりで見る。相方のすぐあとに出すと「目配せ」、味方の駒がちょうど N 体なら「数え N」。", "builds": ["swap", "preset", "sealed"], "status": "ok"},
 	# >>> boxes（tools/box.py が書く。手で直さない）
 	{"id": "mihon", "name": "見本の箱", "pool": "mihon", "rules": {}, "by": "見本", "kws": ["突撃", "守護", "不屈"], "note": "書き方の見本。血盟から40枚。", "builds": ["swap", "preset", "sealed"], "status": "ok"},
-	{"id": "tameshi", "name": "<b>試し|の箱", "pool": "tameshi", "rules": {}, "by": "見本", "kws": ["突撃", "守護", "不屈"], "note": "書き方の見本。血盟から40枚。", "builds": ["swap", "preset", "sealed"], "status": "ok"},
 	# <<< boxes
 ]
 

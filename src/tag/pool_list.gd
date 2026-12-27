@@ -39,6 +39,5 @@ const LIST := [
 	preload("pools/night_s.gd"),
 	# >>> boxes（tools/box.py が書く。手で直さない）
 	preload("pools/box_mihon.gd"),
-	preload("pools/box_tameshi.gd"),
 	# <<< boxes
 ]
