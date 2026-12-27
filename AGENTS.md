@@ -9,7 +9,7 @@
 4. `node tools/measure.mjs <id>` で測り、`out/<id>.md` の「強すぎ」「弱すぎ」と先後の片寄りだけを直して、測り直す。前後の数字を利用者に伝える。
 5. 遊び方（Godot で `project.godot` を開いて F5）を案内する。
 
-6. 「送って」と言われたら、`git add boxes/<id>.txt` だけを commit し、`git pull --rebase` → `git push`（main へ）。ほかの生成物（`docs/boxes/`・`src/tag/`）は GitHub 側が作り直すので、`git restore docs/boxes src/tag` で戻し、自分の `src/tag/pools/box_<id>.gd` は消してから pull する。強制の push はしない。
+6. 「送って」と言われたら、だれでも見られる場所に出ることを伝えてから、新しい枝に `boxes/<id>.txt` だけを commit し、フォークからプルリクエストを出す（`gh repo fork --remote` → `git push` → `gh pr create`）。`docs/boxes/` と `src/tag/` の生成物は含めない（取りこむと GitHub 側が作り直す）。
 
 ## 読む物
 - 面白い箱にするための考え方：`docs/TIPS.md`（**相談の前に必ず読む**）

@@ -1,7 +1,6 @@
 # レガリオン 2vs2　カードプールを作るキット
 
-2人1組で盤面を解くカードゲーム「レガリオン 2vs2」の、**カードプール（箱）を、友達なら誰でも作れる**ようにした物です。
-ここは招待された人だけが見られる場所です。リンクを外に送っても、招待されていない人には開けません。
+2人1組で盤面を解くカードゲーム「レガリオン 2vs2」の、**カードプール（箱）を誰でも作れる**ようにした物です。
 書くのは札の表1つだけ。絵 1,131枚と、バランスを見るためのボットが最初から入っています。
 
 - **絵は選ぶだけ** … 焼き上がった絵が入っています。描画も画像生成も要りません → [絵の一覧を見る](docs/art/README.md)
@@ -17,11 +16,10 @@
 
 ## 自分で作る
 
-要る物：[Git](https://git-scm.com)・[GitHub CLI](https://cli.github.com)・[Python 3.9 以上](https://www.python.org)・[Node.js 22 以上](https://nodejs.org)。遊ぶときだけ [Godot 4.7](https://godotengine.org/download)（どれも無料）。
+要る物：[Git](https://git-scm.com)・[Python 3.9 以上](https://www.python.org)・[Node.js 22 以上](https://nodejs.org)。遊ぶときだけ [Godot 4.7](https://godotengine.org/download)（どれも無料）。
 
 ```sh
-gh auth login                            # 最初の1回だけ。招待された GitHub アカウントで
-gh repo clone aaagamesnuun/regalion-2v2-kit -- --depth 1
+git clone --depth 1 https://github.com/aaagamesnuun/regalion-2v2-kit
 cd regalion-2v2-kit
 
 python3 tools/box.py new umi 海の箱      # ひな形ができる → boxes/umi.txt を書く
@@ -45,13 +43,14 @@ Godot でこのフォルダの `project.godot` を開き、F5 を押します（
 
 ## できた箱を送る
 
-`boxes/<id>.txt` の1ファイルを `main` に入れるだけです。1〜2分で [みんなの箱](docs/boxes/README.md) に札の絵つきで出ます。直す所が残っていても出るので、途中の物でも送れます。
+送るのは `boxes/<id>.txt` の1ファイルだけです。GitHub のアカウント（無料）が要ります。
 
-- **ブラウザだけで**：[boxes フォルダ](boxes) を開き、`Add file` → `Upload files` でファイルを置き、`Commit changes` を押す。
-- **AI に**：「箱をみんなの所に送って」と頼む。
-- **コマンドで**：`git add boxes/<id>.txt && git commit -m "箱：<名前>" && git pull --rebase && git push`
+1. [boxes フォルダ](https://github.com/aaagamesnuun/regalion-2v2-kit/tree/main/boxes) を開き、`Add file` → `Upload files` でファイルを置く（はじめての人は、先に自分用の写しを作るボタンが出るので押す）。
+2. `Propose changes` → `Create pull request` を押す。
+3. 取りこまれると、[みんなの箱](docs/boxes/README.md) に札の絵つきで自動で出ます。途中の物でも送れます。
 
-ほかの人の箱は直さず、感想は [Issues](../../issues) に書いてください。
+AI に「箱をみんなの所に送って」と頼むこともできます。アカウントが無い人は、ファイルを直接渡してください。
+だれでも見られる場所なので、本名などは書かないでください。感想は [Issues](https://github.com/aaagamesnuun/regalion-2v2-kit/issues) へ。
 
 ## 素材について
 
