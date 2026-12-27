@@ -9,7 +9,10 @@
 4. `node tools/measure.mjs <id>` で測り、`out/<id>.md` の「強すぎ」「弱すぎ」と先後の片寄りだけを直して、測り直す。前後の数字を利用者に伝える。
 5. 遊び方（Godot で `project.godot` を開いて F5）を案内する。
 
+6. 「送って」と言われたら、`git add boxes/<id>.txt` だけを commit し、`git pull --rebase` → `git push`（main へ）。ほかの生成物（`docs/boxes/`・`src/tag/`）は GitHub 側が作り直すので、`git restore docs/boxes src/tag` で戻し、自分の `src/tag/pools/box_<id>.gd` は消してから pull する。強制の push はしない。
+
 ## 読む物
+- 面白い箱にするための考え方：`docs/TIPS.md`（**相談の前に必ず読む**）
 - 書式と頭の行：`docs/HOWTO.md`／使える文：`docs/WORDS.md`（ここに無い言い回しは誤りになる）／見本：`boxes/mihon.txt`／ルール：`docs/RULES.md`
 - 絵：`art/cards.json`（id・名前・種類・動き・使用中の箱）。探すのは `python3 tools/box.py art <語> [--free]`。選んだら `art/thumbs/` の絵を実際に見て、名前と合うか確かめる。**絵は作らない・描かない。**
 

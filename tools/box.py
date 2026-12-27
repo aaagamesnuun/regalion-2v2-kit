@@ -8,7 +8,7 @@
 
 id は英小文字で始まる英小文字と数字（3〜12字）。書き方は docs/HOWTO.md。
 """
-import collections, json, os, re, sys
+import collections, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -235,6 +235,49 @@ def register(lines):
     put("pool_list.gd", {b: '\tpreload("pools/box_%s.gd"),' % b for b in have})
 
 
+def pages():
+    """みんなの箱を、札の絵つきのページにする（docs/boxes/。GitHub でそのまま見える）。誤りのある箱も、誤りつきで出す。"""
+    out, pics, rows = os.path.join(ROOT, "docs/boxes"), art(), []
+    os.makedirs(out, exist_ok=True)
+    h = lambda x: re.sub(r"([\\`*_\[\]|~#])", lambda m: "&#%d;" % ord(m.group(1)), html.escape(str(x), quote=True))
+    for f in os.listdir(out):
+        if f.endswith(".md"):
+            os.remove(os.path.join(out, f))
+    for box in ids():
+        b, errs, warns = check(box)
+        head = lambda k: (b["head"].get(k) or [""])[0]
+        n = b["count"]
+        rows.append("| [%s](%s.md) | %s | %d | %s | %s |" % (h(head("name") or box), box, h(head("by")), len(b["cards"]), h(head("tag")), "直す所 %d" % len(errs) if errs else "遊べる"))
+        o = ["# " + h(head("name") or box), "", h(head("tag")), "", "作った人：%s　／　%d枚（コモン%d・アンコモン%d・レア%d・神話%d）　／　[原稿](../../boxes/%s.txt)　／　[みんなの箱](README.md)" % (h(head("by")), len(b["cards"]), n["C"], n["U"], n["R"], n["M"], box), ""]
+        if errs:
+            o += ["## 直す所", ""] + ["- " + h(e) for e in errs] + [""]
+        if head("word"):
+            o += ["## この箱の言葉", ""] + ["- " + h(w.replace("｜", "：", 1)) for w in b["head"]["word"]] + [""]
+        if b["decks"]:
+            names = {c["id"]: c["name"] for c in b["cards"]}
+            o += ["## はじめから使える山", ""] + ["- **%s**：%s（%s）" % (h(d[0]), h(d[1]), h("、".join("%s×%d" % (names[i], k) for i, k in collections.Counter(d[2]).items()))) for d in b["decks"]] + [""]
+        for r, name in [("C", "コモン"), ("U", "アンコモン"), ("R", "レア"), ("M", "神話"), ("T", "効果で出る駒")]:
+            cs = [c for c in b["cards"] + list(b["toks"].values()) if c["rar"] == r]
+            if not cs:
+                continue
+            o += ["## %s（%d枚）" % (name, len(cs)), "", "<table>"]
+            for i in range(0, len(cs), 4):
+                o.append("<tr>")
+                for c in cs[i:i + 4]:
+                    pic = '<img src="../../art/thumbs/%s" width="150" loading="lazy"><br>' % pics[c["ink"]]["thumb"] if c["ink"] in pics else ""
+                    info = [] if r == "T" else ["コスト%d" % c["cost"]]
+                    info += ["%d/%d" % (c["atk"], c["hp"]) if c["kind"] == "m" else {"s": "呪文", "t": "罠"}[c["kind"]]] + ([c["color"]] if c["color"] != "無" else [])
+                    text = ["・".join(c["kw"])] + c["text"].split("／")
+                    o.append('<td valign="top" width="200">%s<b>%s</b><br>%s%s%s</td>' % (pic, h(c["name"]), "・".join(info), "".join("<br>" + h(t) for t in text if t), "<br><sub>%s</sub>" % h(c["flavor"].replace("／", " ")) if c["flavor"] else ""))
+                o.append("</tr>")
+            o += ["</table>", ""]
+        if warns:
+            o += ["<details><summary>注意 %d件（直さなくてもよい）</summary>" % len(warns), ""] + ["- " + h(w) for w in warns] + ["", "</details>", ""]
+        open(os.path.join(out, box + ".md"), "w", encoding="utf-8", newline="\n").write("\n".join(o))
+    top = ["# みんなの箱", "", "友達が作ったカードプールの一覧です。`boxes/` に原稿が入るたび、自動で作り直されます。", "", "| 箱 | 作った人 | 札 | 一言 | いま |", "|---|---|---|---|---|"]
+    open(os.path.join(out, "README.md"), "w", encoding="utf-8", newline="\n").write("\n".join(top + rows) + "\n")
+
+
 def find(words):
     free = "--free" in words
     words = [w for w in words if w != "--free"]
@@ -289,6 +332,7 @@ def main():
             lines[box] = emit(b)
     if a[0] == "build":
         register(lines)
+        pages()
     print("BOX %s 誤り%d%s" % ("ok" if not bad else "NG", bad, "（ゲームに入れた：%s）" % "・".join(lines) if lines else ""))
     return 1 if bad else 0
 

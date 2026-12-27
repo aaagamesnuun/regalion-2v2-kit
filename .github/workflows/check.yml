@@ -1,26 +1,40 @@
-name: 箱の検査
+name: みんなの箱を更新
 on:
-  pull_request:
   push:
     branches: [main]
+    paths: [boxes/**, tools/box.py, tools/sets_build.py, .github/workflows/check.yml]
+  pull_request:
+  workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: boxes-${{ github.ref }}
 jobs:
-  check:
+  boxes:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            boxes
-            tools
-            design
-            src/tag
-          sparse-checkout-cone-mode: true
-      - uses: actions/checkout@v4
-        with:
-          path: catalog
-          sparse-checkout: art/cards.json
+            /boxes/
+            /tools/
+            /design/
+            /docs/
+            /src/tag/
+            /art/cards.json
           sparse-checkout-cone-mode: false
-      - run: mkdir -p art && cp catalog/art/cards.json art/cards.json
-      - run: python3 tools/box.py check
+      - id: build
+        run: python3 tools/box.py build
+        continue-on-error: true
+      - name: 一覧と札のページを保存する
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/boxes src/tag
+          git diff --cached --quiet && exit 0
+          git commit -qm "自動：みんなの箱を更新"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase -q; done; exit 1
+      - name: 直す所がある箱があれば知らせる
+        if: steps.build.outcome == 'failure'
+        run: python3 tools/box.py check
