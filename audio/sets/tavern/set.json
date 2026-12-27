@@ -1,0 +1,477 @@
+{
+ "id": "tavern",
+ "title": "酒場の卓",
+ "note": "本物の紙と木と金属の音。リュートと笛の曲。",
+ "music_db": -10,
+ "music": {
+  "draft": [
+   {
+    "file": "music/draft_0.ogg",
+    "loop": true,
+    "title": "Medieval: The Bard's Tale",
+    "by": "RandomMind",
+    "sec": 57.7,
+    "dba": -25,
+    "peak": 0.44
+   }
+  ],
+  "battle": [
+   {
+    "file": "music/battle_0.ogg",
+    "loop": false,
+    "title": "Medieval: The Old Tower Inn",
+    "by": "RandomMind",
+    "sec": 98,
+    "dba": -25,
+    "peak": 0.81
+   },
+   {
+    "file": "music/battle_1.ogg",
+    "loop": false,
+    "title": "Medieval: The Bard's Tale",
+    "by": "RandomMind",
+    "sec": 151.5,
+    "dba": -25,
+    "peak": 0.63
+   }
+  ]
+ },
+ "sfx": {
+  "pick": [
+   {
+    "file": "sfx/pick_0.wav",
+    "from": "casino:card-place-2.ogg",
+    "sec": 0.242,
+    "dba": -27.6,
+    "peak": 0.95
+   },
+   {
+    "file": "sfx/pick_1.wav",
+    "from": "casino:card-slide-5.ogg",
+    "sec": 0.58,
+    "dba": -29.7,
+    "peak": 0.95
+   },
+   {
+    "file": "sfx/pick_2.wav",
+    "from": "casino:card-slide-6.ogg",
+    "sec": 0.346,
+    "dba": -27.8,
+    "peak": 0.95
+   }
+  ],
+  "draw": [
+   {
+    "file": "sfx/draw_0.wav",
+    "from": "casino:card-slide-2.ogg",
+    "sec": 0.584,
+    "dba": -28,
+    "peak": 0.95
+   },
+   {
+    "file": "sfx/draw_1.wav",
+    "from": "casino:card-slide-3.ogg",
+    "sec": 0.58,
+    "dba": -25,
+    "peak": 0.95
+   },
+   {
+    "file": "sfx/draw_2.wav",
+    "from": "casino:card-slide-4.ogg",
+    "sec": 0.445,
+    "dba": -24.9,
+    "peak": 0.95
+   }
+  ],
+  "deal": [
+   {
+    "file": "sfx/deal_0.wav",
+    "from": "casino:card-fan-1.ogg",
+    "sec": 0.72,
+    "dba": -24,
+    "peak": 0.81
+   }
+  ],
+  "play": [
+   {
+    "file": "sfx/play_0.wav",
+    "from": "casino:card-shove-1.ogg",
+    "sec": 0.763,
+    "dba": -22.8,
+    "peak": 0.95
+   },
+   {
+    "file": "sfx/play_1.wav",
+    "from": "casino:card-shove-4.ogg",
+    "sec": 0.809,
+    "dba": -24.5,
+    "peak": 0.95
+   },
+   {
+    "file": "sfx/play_2.wav",
+    "from": "casino:card-shove-3.ogg",
+    "sec": 0.691,
+    "dba": -24,
+    "peak": 0.95
+   }
+  ],
+  "place": [
+   {
+    "file": "sfx/place_0.wav",
+    "from": "rpg:bookPlace1.ogg",
+    "sec": 0.19,
+    "dba": -21.3,
+    "peak": 0.95
+   },
+   {
+    "file": "sfx/place_1.wav",
+    "from": "rpg:bookPlace2.ogg",
+    "sec": 0.217,
+    "dba": -21,
+    "peak": 0.79
+   },
+   {
+    "file": "sfx/place_2.wav",
+    "from": "rpg:bookPlace3.ogg",
+    "sec": 0.213,
+    "dba": -21,
+    "peak": 0.9
+   }
+  ],
+  "slide": [
+   {
+    "file": "sfx/slide_0.wav",
+    "from": "casino:card-slide-7.ogg",
+    "sec": 0.548,
+    "dba": -26.3,
+    "peak": 0.95
+   },
+   {
+    "file": "sfx/slide_1.wav",
+    "from": "casino:card-slide-8.ogg",
+    "sec": 0.652,
+    "dba": -24.9,
+    "peak": 0.95
+   }
+  ],
+  "hit": [
+   {
+    "file": "sfx/hit_0.wav",
+    "from": "sfx100:hit_03.ogg",
+    "sec": 0.238,
+    "dba": -19.3,
+    "peak": 0.95
+   },
+   {
+    "file": "sfx/hit_1.wav",
+    "from": "sfx100:hit_04.ogg",
+    "sec": 0.299,
+    "dba": -18,
+    "peak": 0.92
+   },
+   {
+    "file": "sfx/hit_2.wav",
+    "from": "rpg80:wood_03.ogg",
+    "sec": 0.206,
+    "dba": -22.3,
+    "peak": 0.95
+   }
+  ],
+  "hit_face": [
+   {
+    "file": "sfx/hit_face_0.wav",
+    "from": "sfx100:slam_03.ogg",
+    "sec": 0.475,
+    "dba": -16,
+    "peak": 0.94
+   },
+   {
+    "file": "sfx/hit_face_1.wav",
+    "from": "sfx100:slam_02.ogg",
+    "sec": 0.486,
+    "dba": -21.6,
+    "peak": 0.95
+   }
+  ],
+  "armor": [
+   {
+    "file": "sfx/armor_0.wav",
+    "from": "rpgpack:metal-ringing.wav",
+    "sec": 0.463,
+    "dba": -18,
+    "peak": 0.43
+   },
+   {
+    "file": "sfx/armor_1.wav",
+    "from": "rpg80:metal_02.ogg",
+    "sec": 0.502,
+    "dba": -18,
+    "peak": 0.74
+   }
+  ],
+  "first": [
+   {
+    "file": "sfx/first_0.wav",
+    "from": "rpg:knifeSlice.ogg",
+    "sec": 0.352,
+    "dba": -21,
+    "peak": 0.47
+   },
+   {
+    "file": "sfx/first_1.wav",
+    "from": "rpg:knifeSlice2.ogg",
+    "sec": 0.424,
+    "dba": -21,
+    "peak": 0.58
+   }
+  ],
+  "poison": [
+   {
+    "file": "sfx/poison_0.wav",
+    "from": "rpgpack:bubble.wav",
+    "sec": 0.329,
+    "dba": -21,
+    "peak": 0.79
+   },
+   {
+    "file": "sfx/poison_1.wav",
+    "from": "rpgpack:bubble2.wav",
+    "sec": 0.323,
+    "dba": -21,
+    "peak": 0.86
+   },
+   {
+    "file": "sfx/poison_2.wav",
+    "from": "rpgpack:bubble3.wav",
+    "sec": 0.579,
+    "dba": -21,
+    "peak": 0.7
+   }
+  ],
+  "burn": [
+   {
+    "file": "sfx/burn_0.wav",
+    "from": "rpg80:spell_fire_06.ogg",
+    "sec": 0.836,
+    "dba": -21,
+    "peak": 0.63
+   },
+   {
+    "file": "sfx/burn_1.wav",
+    "from": "rpg80:spell_fire_07.ogg",
+    "sec": 0.503,
+    "dba": -21,
+    "peak": 0.44
+   }
+  ],
+  "bell": [
+   {
+    "file": "sfx/bell_0.wav",
+    "from": "sfx100:bell_02.ogg",
+    "sec": 0.368,
+    "dba": -21.2,
+    "peak": 0.95
+   }
+  ],
+  "crown": [
+   {
+    "file": "sfx/crown_0.wav",
+    "from": "sfx100:gong_01.ogg",
+    "sec": 1.247,
+    "dba": -16,
+    "peak": 0.88
+   }
+  ],
+  "glory": [
+   {
+    "file": "sfx/glory_0.wav",
+    "from": "rpgpack:spell.wav",
+    "sec": 2.48,
+    "dba": -16,
+    "peak": 0.89
+   }
+  ],
+  "turn": [
+   {
+    "file": "sfx/turn_0.wav",
+    "from": "sfx100:gong_02.ogg",
+    "sec": 0.908,
+    "dba": -18,
+    "peak": 0.78
+   }
+  ],
+  "stamp": [
+   {
+    "file": "sfx/stamp_0.wav",
+    "from": "rpg80:item_wood_03.ogg",
+    "sec": 0.272,
+    "dba": -21,
+    "peak": 0.71
+   },
+   {
+    "file": "sfx/stamp_1.wav",
+    "from": "sfx100:wooden_02.ogg",
+    "sec": 0.332,
+    "dba": -21,
+    "peak": 0.53
+   }
+  ],
+  "deny": [
+   {
+    "file": "sfx/deny_0.wav",
+    "from": "rpg80:misc_02.ogg",
+    "sec": 0.325,
+    "dba": -26.6,
+    "peak": 0.95
+   }
+  ],
+  "out": [
+   {
+    "file": "sfx/out_0.wav",
+    "from": "rpg80:creature_die_01.ogg",
+    "sec": 0.701,
+    "dba": -27.9,
+    "peak": 0.95
+   }
+  ],
+  "shaka": [
+   {
+    "file": "sfx/shaka_0.wav",
+    "from": "casino:card-slide-1.ogg",
+    "sec": 0.17,
+    "dba": -30.2,
+    "peak": 0.55
+   },
+   {
+    "file": "sfx/shaka_1.wav",
+    "from": "casino:card-slide-4.ogg",
+    "sec": 0.16,
+    "dba": -27.7,
+    "peak": 0.55
+   },
+   {
+    "file": "sfx/shaka_2.wav",
+    "from": "casino:card-slide-7.ogg",
+    "sec": 0.17,
+    "dba": -27.7,
+    "peak": 0.55
+   }
+  ],
+  "pachi": [
+   {
+    "file": "sfx/pachi_0.wav",
+    "from": "casino:card-place-1.ogg+card-shove-1.ogg",
+    "sec": 0.13,
+    "dba": -26.6,
+    "peak": 0.92
+   },
+   {
+    "file": "sfx/pachi_1.wav",
+    "from": "casino:card-place-3.ogg+card-shove-3.ogg",
+    "sec": 0.13,
+    "dba": -24.3,
+    "peak": 0.92
+   },
+   {
+    "file": "sfx/pachi_2.wav",
+    "from": "casino:card-place-4.ogg+card-shove-4.ogg",
+    "sec": 0.13,
+    "dba": -25,
+    "peak": 0.92
+   }
+  ],
+  "stone": [
+   {
+    "file": "sfx/stone_0.wav",
+    "from": "rpg80:stones_03.ogg+rpg80:item_stone_01.ogg",
+    "sec": 0.78,
+    "dba": -21,
+    "peak": 0.95
+   },
+   {
+    "file": "sfx/stone_1.wav",
+    "from": "rpg80:stones_02.ogg+rpg80:item_stone_01.ogg",
+    "sec": 0.78,
+    "dba": -21,
+    "peak": 0.95
+   }
+  ],
+  "stoned": [
+   {
+    "file": "sfx/stoned_0.wav",
+    "from": "sfx100:slam_03.ogg+rpg80:stones_04.ogg",
+    "sec": 0.6,
+    "dba": -17,
+    "peak": 0.8
+   },
+   {
+    "file": "sfx/stoned_1.wav",
+    "from": "sfx100:slam_02.ogg+rpg80:stones_01.ogg",
+    "sec": 0.6,
+    "dba": -17,
+    "peak": 0.78
+   }
+  ],
+  "pale": [
+   {
+    "file": "sfx/pale_0.wav",
+    "from": "sfx100:bell_01.ogg+sfx100:noise_02.ogg+impact:impactBell_heavy_001.ogg",
+    "sec": 1,
+    "dba": -24,
+    "peak": 0.38
+   }
+  ],
+  "gaze": [
+   {
+    "file": "sfx/gaze_0.wav",
+    "from": "impact:impactBell_heavy_000.ogg+impact:impactBell_heavy_000.ogg",
+    "sec": 0.8,
+    "dba": -27,
+    "peak": 0.38
+   }
+  ],
+  "count": [
+   {
+    "file": "sfx/count_0.wav",
+    "from": "impact:impactBell_heavy_001.ogg+impact:impactBell_heavy_000.ogg",
+    "sec": 1.7,
+    "dba": -24,
+    "peak": 0.36
+   }
+  ],
+  "pay": [
+   {
+    "file": "sfx/pay_0.wav",
+    "from": "rpg80:creature_slime_02.ogg+sfx100:slam_05.ogg+sfx100:plop_01.ogg+sfx100:plop_02.ogg",
+    "sec": 0.75,
+    "dba": -19,
+    "peak": 0.95
+   },
+   {
+    "file": "sfx/pay_1.wav",
+    "from": "rpg80:creature_slime_03.ogg+sfx100:slam_05.ogg+sfx100:plop_02.ogg+sfx100:plop_01.ogg",
+    "sec": 0.75,
+    "dba": -19,
+    "peak": 0.95
+   }
+  ],
+  "oath": [
+   {
+    "file": "sfx/oath_0.wav",
+    "from": "rpg80:blade_02.ogg+sfx100:gong_01.ogg+sfx100:noise_02.ogg",
+    "sec": 2.2,
+    "dba": -20,
+    "peak": 0.51
+   }
+  ],
+  "rise": [
+   {
+    "file": "sfx/rise_0.wav",
+    "from": "sfx100:slam_05.ogg+sfx100:slam_05.ogg+rpg80:creature_roar_02.ogg+sfx100:explosion.ogg+sfx100:gong_02.ogg",
+    "sec": 3,
+    "dba": -17,
+    "peak": 0.46
+   }
+  ]
+ }
+}

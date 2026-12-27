@@ -1,0 +1,7 @@
+.godot/
+out/
+*.uid
+__pycache__/
+.DS_Store
+tools/gd2js/build/
+design/sets/build/

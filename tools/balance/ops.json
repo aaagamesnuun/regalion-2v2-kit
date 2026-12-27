@@ -1,0 +1,50 @@
+{
+  "_": [
+    "効果（op）の数のうち、案として動かしてよい所の一覧。ここに無い op の数は自動では動かさない（コスト・攻撃・体力の案だけ出し、「登録が無い」と書く）。",
+    "ops の中：op の名前 → { 何番目の数か: { name 呼び名, min・max 端, skip この値なら動かさない, per 点 } }。",
+    "per は、札の点の式（Cards._rate_calc）がその数を見ていないときだけ使う、1あたりの点（粗い推定。案の向きを決めるため。対象で変わるなら対象ごとに、* はそのほか）。",
+    "fields：札の、数だけの欄。edges：数字1つで働きが変わる境目（案がまたぐと、報告に書く。{n}＝境目の数、{m}＝その1つ下）。"
+  ],
+  "ops": {
+    "dmg": { "2": { "name": "ダメージ", "min": 1 } },
+    "heal": { "2": { "name": "回復", "min": 1 } },
+    "buff": { "2": { "name": "攻撃の増減" }, "3": { "name": "体力の増減" } },
+    "draw": { "2": { "name": "引く枚数", "min": 1, "max": 5 } },
+    "mana": { "2": { "name": "増えるゴールド", "min": 1, "per": 1.6 } },
+    "summon": { "2": { "name": "出す数", "min": 1, "max": 7 } },
+    "sethp": { "2": { "name": "決まる体力", "min": 1, "per": { "self": 0.9, "*": -0.8 } } },
+    "clone": { "2": { "name": "写しの数", "min": 1, "max": 6 } },
+    "dice": { "2": { "name": "さいころの数", "min": 1 } },
+    "pings": { "2": { "name": "回数", "min": 1 } },
+    "dmgover": { "2": { "name": "ダメージ", "min": 1 } },
+    "dmgx": { "3": { "name": "1つあたりのダメージ", "min": 1 } },
+    "buffx": { "3": { "name": "1つあたりの攻撃" }, "4": { "name": "1つあたりの体力" } },
+    "healx": { "3": { "name": "1つあたりの回復", "min": 1 } },
+    "drawx": { "3": { "name": "1つあたりの枚数", "min": 1, "max": 2 } },
+    "summonx": { "3": { "name": "1つあたりの数", "min": 1, "max": 2, "per": 4 } },
+    "fill": { "2": { "name": "引いてそろえる枚数", "min": 2, "max": 9, "per": 2 } },
+    "recruit": { "2": { "name": "コストの上限", "min": 1, "skip": [99] }, "3": { "name": "出す数", "min": 1, "max": 6 } },
+    "regrave": { "4": { "name": "戻す数", "min": 1 } },
+    "phoenix": { "2": { "name": "立ち上がる体力", "min": 1, "per": 0.4 } },
+    "crownup": { "2": { "name": "王冠で引く枚数", "min": 1, "max": 3, "per": 4 } },
+    "countplus": { "2": { "name": "多く数える数", "min": 1, "per": 1 } },
+    "give": { "3": { "name": "渡す数", "min": 1, "skip": [9] } },
+    "gift": { "2": { "name": "渡すゴールド", "min": 1, "per": 1.2 } },
+    "debt": { "2": { "name": "前借り", "min": 1, "per": -1.5 } },
+    "forgive": { "2": { "name": "帳消しの数", "min": 1, "per": 0.8 } },
+    "save": { "2": { "name": "持ち越すゴールド", "min": 1, "per": 0.8 } },
+    "peek": { "2": { "name": "見る枚数", "min": 1, "per": 0.3 } },
+    "double": { "why": "数は「体力も2倍にするか」の印で、量ではない" }
+  },
+  "fields": { "blood": { "name": "払う血", "min": 1, "per": -0.85 } },
+  "edges": [
+    { "words": ["pick_enemy_big", "enemy_big_all"], "stat": "atk", "at": 5, "text": "攻撃5以上の駒だけに効く札がある" },
+    { "words": ["pick_enemy_atk4"], "stat": "atk", "at": 4, "text": "攻撃4以上の駒だけに効く札がある" },
+    { "words": ["pick_enemy_weak3", "enemy_weak3_all"], "stat": "atk", "at": 4, "text": "攻撃3以下の駒だけに効く札がある" },
+    { "words": ["enemy_weak2_all", "ally_small"], "stat": "atk", "at": 3, "text": "攻撃2以下の駒だけに効く札がある" },
+    { "words": ["pick_enemy_cost3"], "stat": "cost", "at": 4, "text": "コスト3以下の駒だけに効く札がある" },
+    { "op": "recruit", "arg": 2, "stat": "cost", "text": "山札から出せるのはコスト{m}まで" },
+    { "rule": "steal_rights", "atRule": "steal_min_cost", "stat": "cost", "text": "横取りできるのはコスト{n}から" },
+    { "rule": "personal_mana", "atRule": "personal_mana", "plus": 1, "stat": "cost", "all": true, "text": "自分だけのゴールドで出せるのはコスト{m}まで" }
+  ]
+}

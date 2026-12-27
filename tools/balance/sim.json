@@ -1,0 +1,16 @@
+{
+  "$gamekit": "sim",
+  "cmd": "{godot} --headless --path {godot_dir} --script res://tools/balance/play.gd -- --seed-from={seed_from} --seed-count={seed_count} --params={params}",
+  "godot_dir": ".",
+  "label": "balance",
+  "params": {"pattern": "", "brains": "yomi"},
+  "seeds": 40,
+  "trial_timeout": 300,
+  "send": {"skip": ["design/", "docs/", "server/"]},
+  "metrics": {
+    "first": {"label": "先攻の勝ち（0〜1）", "kind": "num"},
+    "turns": {"label": "片側の手番の数", "kind": "num"},
+    "fatigue": {"label": "山切れが起きた試合（0〜1）", "kind": "num"},
+    "games": {"label": "記録した試合", "kind": "num"}
+  }
+}

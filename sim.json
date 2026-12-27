@@ -1,0 +1,19 @@
+{
+  "$gamekit": "sim",
+  "cmd": "{godot} --headless --path {godot_dir} --script res://tools/bench.gd -- --seed-from={seed_from} --seed-count={seed_count} --params={params}",
+  "godot_dir": ".",
+  "label": "bench",
+  "params": {"pattern": "night_a", "brain": "yomi"},
+  "seeds": 300,
+  "trial_timeout": 60,
+  "send": {"skip": ["design/", "docs/", "server/"]},
+  "metrics": {
+    "first": {"label": "先攻の勝ち（0〜1）", "kind": "num"},
+    "turns": {"label": "片側の手番の数", "kind": "num"},
+    "fatigue": {"label": "山切れが起きた試合（0〜1）", "kind": "num"},
+    "margin": {"label": "勝った側の残りライフ", "kind": "num"},
+    "strong": {"label": "読むボットの勝ち（vs のとき。0〜1）", "kind": "num"},
+    "hand": {"label": "手番の終わりの手札（1人）", "kind": "num"},
+    "mana": {"label": "使い残したマナ", "kind": "num"}
+  }
+}

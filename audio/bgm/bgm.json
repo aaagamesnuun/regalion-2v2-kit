@@ -1,0 +1,64 @@
+{
+ "default": "chipinn",
+ "sets": [
+  {
+   "id": "chipinn",
+   "title": "8bit の酒場",
+   "note": "今までの酒場の曲を、同じ作者がファミコン風に作り直した版。メロディは同じ。",
+   "dir": "res://audio/bgm/chipinn",
+   "tracks": [
+    {
+     "file": "00.ogg",
+     "title": "Chiptune Medieval: The Old Tower Inn",
+     "by": "RandomMind",
+     "page": "https://opengameart.org/content/chiptune-medieval-the-old-tower-inn",
+     "sec": 92.5
+    },
+    {
+     "file": "01.ogg",
+     "title": "Chiptune Medieval: The Bard's Tale",
+     "by": "RandomMind",
+     "page": "https://opengameart.org/content/chiptune-medieval-the-bards-tale",
+     "sec": 134.5
+    }
+   ]
+  },
+  {
+   "id": "mitori",
+   "title": "見届ける夜（看取られた太陽）",
+   "note": "暗いピアノと、遠い合唱。生の楽器。",
+   "for": [
+    "night_m",
+    "night_k",
+    "night_u"
+   ],
+   "dir": "res://audio/bgm/mitori",
+   "tracks": [
+    {
+     "file": "00.ogg",
+     "title": "Vampire's Piano",
+     "by": "TAD",
+     "page": "https://opengameart.org/content/vampires-piano",
+     "sec": 89.4,
+     "db": -1.5
+    },
+    {
+     "file": "01.ogg",
+     "title": "Sirens in Darkness",
+     "by": "The Cynic Project (cynicmusic.com / pixelsphere.org)",
+     "page": "https://opengameart.org/content/sirens-in-darkness",
+     "sec": 226.8,
+     "db": -4.5
+    },
+    {
+     "file": "02.ogg",
+     "title": "Emerald Tower",
+     "by": "Kistol",
+     "page": "https://opengameart.org/content/emerald-tower",
+     "sec": 62.5,
+     "db": -3.0
+    }
+   ]
+  }
+ ]
+}

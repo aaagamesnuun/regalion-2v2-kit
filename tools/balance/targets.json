@@ -1,0 +1,15 @@
+{
+  "_": "目標の既定。箱ごとに変えたいときは tools/balance/targets/<箱の id>.json に、変える所だけ書く（README「目標」）。",
+  "first": [0.45, 0.55],
+  "turns": [5, 11],
+  "fatigue": [0, 0.05],
+  "stuck": 0.5,
+  "group": 0.03,
+  "color_deck": 0.06,
+  "pair": 0.06,
+  "card": { "band": 0.05, "rarity": {}, "cards": {} },
+  "sure": 0.9,
+  "brains": ["learned", "max", "yomi", "old"],
+  "fix": { "keep": 3, "kappa": [0.02, 0.01], "weak": 0.7, "lock": [] },
+  "adopt": { "sign": 0.9, "inside": 0.7, "again": 0.05 }
+}

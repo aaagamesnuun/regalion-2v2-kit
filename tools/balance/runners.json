@@ -1,0 +1,5 @@
+{
+  "_": "試合を回す口。{from}{count}{seconds}{params} が入る。標準出力に GKSIM の行（raw.recs に記録）か、記録そのものを1行ずつ出せば、何でもつなげる（README「試合を回す口を足す」）。",
+  "node": ["{node}", "tools/balance/play.mjs", "--seed-from={from}", "--seed-count={count}", "--seconds={seconds}", "--params={params}"],
+  "godot": ["{godot}", "--headless", "--audio-driver", "Dummy", "--path", ".", "--script", "res://tools/balance/play.gd", "--", "--seed-from={from}", "--seed-count={count}", "--seconds={seconds}", "--params={params}"]
+}

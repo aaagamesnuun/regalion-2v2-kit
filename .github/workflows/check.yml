@@ -1,0 +1,26 @@
+name: 箱の検査
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            boxes
+            tools
+            design
+            src/tag
+          sparse-checkout-cone-mode: true
+      - uses: actions/checkout@v4
+        with:
+          path: catalog
+          sparse-checkout: art/cards.json
+          sparse-checkout-cone-mode: false
+      - run: mkdir -p art && cp catalog/art/cards.json art/cards.json
+      - run: python3 tools/box.py check
